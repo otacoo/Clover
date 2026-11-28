@@ -61,6 +61,7 @@ import android.widget.TextView;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.otacoo.chan.R;
+import org.otacoo.chan.core.manager.ReplyManager;
 import org.otacoo.chan.core.model.ChanThread;
 import org.otacoo.chan.core.model.orm.Loadable;
 import org.otacoo.chan.core.presenter.ReplyPresenter;
@@ -120,6 +121,9 @@ public class ReplyLayout extends LoadView implements
     
     @Inject
     OkHttpClient okHttpClient;
+
+    @Inject
+    ReplyManager replyManager;
 
     private ReplyLayoutCallback callback;
     private boolean newCaptcha;
@@ -571,7 +575,7 @@ public class ReplyLayout extends LoadView implements
             // If clipboard has an image URI, copy it directly to cache
             Uri clipUri = item.getUri();
             if (clipUri != null) {
-                File cacheFile = new File(context.getCacheDir(), "picked_file_clip");
+                File cacheFile = replyManager.getPickFile();
                 String filename = guessClipFilename(context, clipUri);
                 new Thread(() -> {
                     try {
@@ -606,7 +610,7 @@ public class ReplyLayout extends LoadView implements
             // Fall back: treat clipboard text as a URL to download
             String clipboardContent = item.coerceToText(context).toString();
             final URL clipboardURL = new URL(clipboardContent);
-            final File cacheFile = new File(context.getCacheDir(), "picked_file_dl");
+            final File cacheFile = replyManager.getPickFile();
 
             Request request = new Request.Builder().url(clipboardURL).build();
             final Handler handler = new Handler(Looper.getMainLooper());
