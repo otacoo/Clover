@@ -1,3 +1,10 @@
+## 2026-11-28 – v3.16.3
+
+Patch to fix some issues with the thumbnail preview cache.
+
+- Pasting an image or image URL into the reply form now always shows the image you just pasted, instead of the first one used since the app was opened
+- Attachment cards from a previously opened thread should no longer show up in another thread's reply form
+
 ## 2026-11-26 – v3.16.2
 
 - Reworked the layout for image attachments for better separation
