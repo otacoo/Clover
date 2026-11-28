@@ -162,20 +162,21 @@ public class ReplyPresenter implements AuthenticationLayoutCallback, ImagePickDe
         callback.showFlag(!board.boardFlags.isEmpty());
 
         org.otacoo.chan.core.site.FileUploadLimits limits = loadable.getSite().fileUploadLimits();
+        int maxFiles = limits != null ? limits.maxFileCount : 1;
         
         // Reset previewOpen before checking attachments
         previewOpen = false;
         
         // Show attachments if they exist, single or multi file.
         if (!draft.fileAttachments.isEmpty()) {
-            callback.openFileAttachments(draft.fileAttachments, draft.fileAttachments.size(), limits.maxFileCount);
+            callback.openFileAttachments(draft.fileAttachments, draft.fileAttachments.size(), maxFiles);
             previewOpen = true;
         } else if (draft.file != null) {
             // Legacy single file mode
             showPreview(draft.fileName, draft.file);
         } else {
-            // No file, ensure preview is closed
-            callback.openPreview(false, null);
+            // Drop the previous draft's attachment cards.
+            callback.openFileAttachments(draft.fileAttachments, 0, maxFiles);
         }
 
         switchPage(Page.INPUT, false);
