@@ -1104,7 +1104,7 @@ public class ThreadPresenter implements
     public void onPostLinkableClicked(Post post, PostLinkable linkable) {
         if (linkable.type == PostLinkable.Type.QUOTE) {
             Post linked = findPostById((int) linkable.value);
-            if (linked != null) {
+            if (linked != null && !isHidden(linked)) {
                 threadPresenterCallback.showPostsPopup(post, Collections.singletonList(linked));
             }
         } else if (linkable.type == PostLinkable.Type.LINK) {
@@ -1182,7 +1182,7 @@ public class ThreadPresenter implements
         synchronized (post.repliesFrom) {
             for (int no : post.repliesFrom) {
                 Post replyPost = findPostById(no);
-                if (replyPost != null) {
+                if (replyPost != null && !isHidden(replyPost)) {
                     posts.add(replyPost);
                 }
             }
@@ -1370,6 +1370,10 @@ public class ThreadPresenter implements
             }
         }
         return null;
+    }
+
+    private boolean isHidden(Post post) {
+        return post.filterRemove || databaseManager.getDatabaseHideManager().isThreadHidden(post);
     }
 
     private void showPosts() {
