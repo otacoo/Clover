@@ -1,6 +1,6 @@
 {
   "name": "clover",
-  "version": "3.16.3",
+  "version": "3.16.4",
   "description": "Clover Android app release management",
   "private": true,
   "scripts": {

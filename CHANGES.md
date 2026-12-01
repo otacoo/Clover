@@ -1,3 +1,17 @@
+## 2026-12-01 – v3.16.4
+
+A patch to fix some issues with hidden posts and the filter engine.
+
+Issue #46 by @plokcel:
+- Hidden posts no longer show up in the popup dialog that opens when tapping a quotelink or viewing a post's replies
+- Quotelinks pointing to a hidden, deleted or filtered-out post are now ~~struck through~~
+
+Issue #47 by @plokcel:
+- Name filters now support `/regex/`
+  - To filter all names or tripcodes a simple regex pattern like `/.*/` or `/.+/` will work, this will match even with the *Anonymous* name
+  - To filter all names or tripcodes besides *Anonymous* use a negative pattern like `/^(?!Anonymous$).+/`
+- The text in the filter help dialog can now be selected and copied
+
 ## 2026-11-28 – v3.16.3
 
 Patch to fix some issues with the thumbnail preview cache.
