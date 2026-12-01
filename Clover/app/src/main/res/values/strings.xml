@@ -265,6 +265,7 @@ Re-enable this permission in the app settings if you permanently disabled it."</
     <string name="filter_boards">Boards</string>
     <string name="filter_types">Types</string>
     <string name="filter_type_string_matching">String matching</string>
+    <string name="filter_type_string_regex_matching">String or regex matching</string>
     <string name="filter_type_regex_matching">Regex matching</string>
     <string name="filter_all">all</string>
     <string name="filter_hide">Hide post</string>
@@ -284,10 +285,16 @@ Re-enable this permission in the app settings if you permanently disabled it."</
 Filters act on a given pattern and a place to search the pattern.<br>
 If the pattern matches then the post can be hidden, highlighted or watched.<br>
 
-<h4>For tripcodes, names and country names:</h4>
+<h4>For tripcodes and names:</h4>
 <p>
     It will match the given pattern exact.<br>
-    <tt>!Ep8pui8Vw2</tt> will match the tripcode <i>!Ep8pui8Vw2</i> but not <i>Ep8pu</i>.
+    <tt>!Ep8pui8Vw2</tt> will match the tripcode <i>!Ep8pui8Vw2</i> but not <i>Ep8pu</i>.<br>
+    Wrapping the pattern in slashes makes it a regular expression, for example <tt>/.+/</tt> matches every tripcode or name.
+</p>
+
+<h4>For country names:</h4>
+<p>
+    It will match the given pattern exact.
 </p>
 
 <h4>For comments, subjects, filenames and IDs:</h4>

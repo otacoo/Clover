@@ -207,7 +207,9 @@ public class FilterLayout extends LinearLayout implements View.OnClickListener {
             List<SelectLayout.SelectItem<FilterType>> items = new ArrayList<>();
             for (FilterType filterType : FilterType.values()) {
                 String name = FiltersController.filterTypeName(filterType);
-                String description = getString(filterType.isRegex ? R.string.filter_type_regex_matching : R.string.filter_type_string_matching);
+                String description = (filterType == FilterType.TRIPCODE || filterType == FilterType.NAME)
+                        ? getString(R.string.filter_type_string_regex_matching)
+                        : getString(filterType.isRegex ? R.string.filter_type_regex_matching : R.string.filter_type_string_matching);
                 boolean checked = filter.hasFilter(filterType);
 
                 items.add(new SelectLayout.SelectItem<>(
@@ -401,7 +403,7 @@ public class FilterLayout extends LinearLayout implements View.OnClickListener {
         boolean hasPatternType = false;
         for (FilterType type : FilterType.values()) {
             if (!filter.hasFilter(type)) continue;
-            boolean regex = type == FilterType.TRIPCODE
+            boolean regex = (type == FilterType.TRIPCODE || type == FilterType.NAME)
                     ? filter.pattern != null && filter.pattern.startsWith("/")
                     : type.isRegex;
             if (!regex) {

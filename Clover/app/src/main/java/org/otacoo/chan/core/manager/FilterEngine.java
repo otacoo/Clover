@@ -190,7 +190,7 @@ public class FilterEngine {
             return true;
         }
 
-        if ((filter.type & FilterType.NAME.flag) != 0 && matches(filter, FilterType.NAME.isRegex, filterText(post.name), false)) {
+        if ((filter.type & FilterType.NAME.flag) != 0 && matches(filter, filter.pattern.startsWith("/"), filterText(post.name), false)) {
             return true;
         }
 
