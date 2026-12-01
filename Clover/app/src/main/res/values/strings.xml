@@ -289,7 +289,8 @@ If the pattern matches then the post can be hidden, highlighted or watched.<br>
 <p>
     It will match the given pattern exact.<br>
     <tt>!Ep8pui8Vw2</tt> will match the tripcode <i>!Ep8pui8Vw2</i> but not <i>Ep8pu</i>.<br>
-    Wrapping the pattern in slashes makes it a regular expression, for example <tt>/.+/</tt> matches every tripcode or name.
+    Wrapping the pattern in slashes makes it a regular expression, for example <tt>/.+/</tt> matches every tripcode or name.<br>
+    To match only custom names (and any tripcode), use <tt>/^(?!Anonymous$).+/</tt>.
 </p>
 
 <h4>For country names:</h4>

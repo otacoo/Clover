@@ -316,11 +316,15 @@ public class FilterLayout extends LinearLayout implements View.OnClickListener {
                 message = buildHelpText(getString(R.string.filter_help));
                 helpText = message;
             }
-            new AlertDialog.Builder(getContext())
+            AlertDialog dialog = new AlertDialog.Builder(getContext())
                     .setTitle(R.string.filter_help_title)
                     .setMessage(message)
                     .setPositiveButton(R.string.ok, null)
                     .show();
+            TextView messageView = dialog.findViewById(android.R.id.message);
+            if (messageView != null) {
+                messageView.setTextIsSelectable(true);
+            }
         } else if (v == colorContainer) {
             final ColorPickerView colorPickerView = new ColorPickerView(getContext());
             colorPickerView.setColor(filter.color);
