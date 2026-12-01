@@ -144,7 +144,8 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     // Last rendered state per post (replies, saved, deleted, filter color,
-    // stub): posts mutate in place, so DiffUtil can't compare a post to itself.
+    // stub, removed quote links): posts mutate in place, so DiffUtil can't
+    // compare a post to itself.
     private Loadable boundLoadable;
     private final Map<Integer, int[]> boundPostState = new HashMap<>();
     private ChanSettings.ReplyAnchorMode boundReplyAnchorMode;
@@ -153,7 +154,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private Boolean boundRevealImageSpoilers;
 
     private void updateBoundState(Post post) {
-        int[] state = new int[5];
+        int[] state = new int[6];
         synchronized (post.repliesFrom) {
             state[0] = post.repliesFrom.size();
         }
@@ -161,6 +162,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         state[2] = post.deleted.get() ? 1 : 0;
         state[3] = post.filterHighlightedColor;
         state[4] = post.filterStub ? 1 : 0;
+        state[5] = post.removedQuoteSignature();
         boundPostState.put(post.no, state);
     }
 
@@ -178,7 +180,8 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 && state[1] == (post.isSavedReply ? 1 : 0)
                 && state[2] == (post.deleted.get() ? 1 : 0)
                 && state[3] == post.filterHighlightedColor
-                && state[4] == (post.filterStub ? 1 : 0);
+                && state[4] == (post.filterStub ? 1 : 0)
+                && state[5] == post.removedQuoteSignature();
     }
 
     @Override
@@ -372,6 +375,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     if (oldPost.deleted.get() != newPost.deleted.get()) return false;
                     if (oldPost.filterHighlightedColor != newPost.filterHighlightedColor) return false;
                     if (oldPost.filterStub != newPost.filterStub) return false;
+                    if (oldPost.removedQuoteSignature() != newPost.removedQuoteSignature()) return false;
                     return true;
                 }
 

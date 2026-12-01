@@ -44,6 +44,7 @@ public class PostLinkable extends ClickableSpan {
     public final Type type;
 
     private boolean spoilerVisible = ChanSettings.revealTextSpoilers.get();
+    private boolean removed;
     private int markedNo = -1;
 
     public PostLinkable(Theme theme, CharSequence key, Object value, Type type) {
@@ -62,6 +63,14 @@ public class PostLinkable extends ClickableSpan {
 
     public void setMarkedNo(int markedNo) {
         this.markedNo = markedNo;
+    }
+
+    public void setRemoved(boolean removed) {
+        this.removed = removed;
+    }
+
+    public boolean isRemoved() {
+        return removed;
     }
 
     @Override
@@ -86,6 +95,10 @@ public class PostLinkable extends ClickableSpan {
                 case URLS -> type != Type.QUOTE;
                 case NONE -> false;
             });
+
+            if (type == Type.QUOTE) {
+                ds.setStrikeThruText(removed);
+            }
         } else if (type == Type.SPOILER) {
             ds.bgColor = currentTheme.spoilerColor;
             ds.setUnderlineText(false);

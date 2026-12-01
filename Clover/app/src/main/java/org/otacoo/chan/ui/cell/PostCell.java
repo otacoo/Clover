@@ -130,6 +130,7 @@ public class PostCell extends LinearLayout implements PostCellInterface {
     private int boundPostRepliesSize;
     private boolean boundPostSavedReply;
     private int boundPostFilterColor;
+    private int boundRemovedQuoteSignature;
     private ChanSettings.ReplyAnchorMode boundReplyAnchorMode;
 
     private final OnClickListener selfClicked = new OnClickListener() {
@@ -336,6 +337,7 @@ public class PostCell extends LinearLayout implements PostCellInterface {
                 this.boundPostRepliesSize == repliesSize &&
                 this.boundPostSavedReply == post.isSavedReply &&
                 this.boundPostFilterColor == post.filterHighlightedColor &&
+                this.boundRemovedQuoteSignature == post.removedQuoteSignature() &&
                 this.boundReplyAnchorMode == ChanSettings.replyAnchor.get()) {
             return;
         }
@@ -364,10 +366,15 @@ public class PostCell extends LinearLayout implements PostCellInterface {
             this.boundPostRepliesSize = repliesSize;
             this.boundPostSavedReply = post.isSavedReply;
             this.boundPostFilterColor = post.filterHighlightedColor;
+            this.boundRemovedQuoteSignature = post.removedQuoteSignature();
             this.boundReplyAnchorMode = ChanSettings.replyAnchor.get();
         }
 
         bindPost(theme, post);
+        if (post != null) {
+            // Span state can change without the text changing.
+            comment.invalidate();
+        }
     }
 
     public Post getPost() {

@@ -1377,7 +1377,32 @@ public class ThreadPresenter implements
     }
 
     private void showPosts() {
+        markRemovedQuotes(chanLoader.getThread());
         threadPresenterCallback.showPosts(chanLoader.getThread(), new PostsFilter(order, searchQuery));
+    }
+
+    private void markRemovedQuotes(ChanThread thread) {
+        if (thread == null || !loadable.isThreadMode()) {
+            return;
+        }
+
+        Set<Integer> present = new HashSet<>();
+        Set<Integer> removed = new HashSet<>();
+        for (Post post : thread.posts) {
+            present.add(post.no);
+            if (post.deleted.get() || isHidden(post)) {
+                removed.add(post.no);
+            }
+        }
+
+        for (Post post : thread.posts) {
+            for (PostLinkable linkable : post.linkables) {
+                if (linkable.type == PostLinkable.Type.QUOTE) {
+                    int no = (int) linkable.value;
+                    linkable.setRemoved(removed.contains(no) || !present.contains(no));
+                }
+            }
+        }
     }
 
     private void addHistory() {

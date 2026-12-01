@@ -227,6 +227,16 @@ public class Post {
         this.imagesCount = imagesCount;
     }
 
+    public int removedQuoteSignature() {
+        int signature = 0;
+        for (PostLinkable linkable : linkables) {
+            if (linkable.type == PostLinkable.Type.QUOTE && linkable.isRemoved()) {
+                signature = 31 * signature + linkable.value.hashCode();
+            }
+        }
+        return signature;
+    }
+
     @MainThread
     public int getUniqueIps() {
         return uniqueIps;
