@@ -1401,6 +1401,21 @@ public class ReplyLayout extends LoadView implements
 
                 fileContainer.addView(imageContainer);
 
+                // Dimensions and size between the image and the filename
+                TextView fileInfo = new TextView(getContext());
+                fileInfo.setTextSize(10);
+                fileInfo.setTextColor(getAttrColor(getContext(), R.attr.text_color_secondary));
+                fileInfo.setGravity(Gravity.CENTER_HORIZONTAL);
+                fileInfo.setPadding(0, dp(2), 0, 0);
+                String fileSize = AndroidUtils.getReadableFileSize(attachment.file.length());
+                fileInfo.setText(fileSize);
+                ImageDecoder.decodeImageSizeOnBackgroundThread(attachment.file, (width, height) -> {
+                    if (width > 0 && height > 0) {
+                        fileInfo.setText(width + " x " + height + " • " + fileSize);
+                    }
+                });
+                fileContainer.addView(fileInfo);
+
                 // Filename is the last element of the card
                 EditText filenameEdit = new EditText(getContext());
                 String displayName = (attachment.fileName != null && !attachment.fileName.isEmpty()) ? 

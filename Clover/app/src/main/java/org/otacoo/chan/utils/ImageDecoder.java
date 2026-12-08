@@ -51,6 +51,43 @@ public class ImageDecoder {
         void onImageBitmap(File file, Bitmap bitmap);
     }
 
+    public interface ImageSizeCallback {
+        void onImageSize(int width, int height);
+    }
+
+    public static void decodeImageSizeOnBackgroundThread(final File file, ImageSizeCallback callback) {
+        DECODE_EXECUTOR.execute(() -> {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(file.getAbsolutePath(), options);
+            int width = options.outWidth;
+            int height = options.outHeight;
+
+            if (width <= 0 || height <= 0) {
+                MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+                try {
+                    retriever.setDataSource(file.getAbsolutePath());
+                    String w = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH);
+                    String h = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT);
+                    if (w != null && h != null) {
+                        width = Integer.parseInt(w);
+                        height = Integer.parseInt(h);
+                    }
+                } catch (Exception ignored) {
+                } finally {
+                    try {
+                        retriever.release();
+                    } catch (Exception ignored) {
+                    }
+                }
+            }
+
+            final int finalWidth = width;
+            final int finalHeight = height;
+            AndroidUtils.runOnUiThread(() -> callback.onImageSize(finalWidth, finalHeight));
+        });
+    }
+
     public static Bitmap decodeFile(File file, int maxWidth, int maxHeight) {
         if (!file.exists())
             return null;
