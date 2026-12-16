@@ -155,6 +155,7 @@ Re-enable this permission in the app settings if you permanently disabled it."</
     <string name="image_preview_failed_oom">Failed to show image, out of memory</string>
     <string name="image_failed_big_image">Failed to show image, deep-zoom loading failed</string>
     <string name="image_not_found">Image not found</string>
+    <string name="image_search_unavailable">This file can\'t be searched</string>
     <string name="image_open_failed">Failed to open image</string>
     <string name="image_spoiler_filename">Spoiler image</string>
 

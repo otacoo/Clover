@@ -55,6 +55,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 
@@ -603,9 +604,14 @@ public class ImageViewerController extends Controller implements ImageViewerPres
         menu.setCallback(new FloatingMenu.FloatingMenuCallback() {
             @Override
             public void onFloatingMenuItemClicked(FloatingMenu menu, FloatingMenuItem item) {
+                PostImage postImage = presenter.getCurrentPostImage();
+                HttpUrl searchImageUrl = postImage == null ? null : getSearchImageUrl(postImage);
+                if (searchImageUrl == null) {
+                    Toast.makeText(context, R.string.image_search_unavailable, Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 for (ImageSearch imageSearch : ImageSearch.engines) {
                     if (Objects.equals(item.getId(), imageSearch.getId())) {
-                        final HttpUrl searchImageUrl = getSearchImageUrl(presenter.getCurrentPostImage());
                         Activity activity = getActivity();
                         if (activity != null) {
                             AndroidUtils.openLinkInBrowser(activity, imageSearch.getUrl(searchImageUrl.toString()));
@@ -1043,6 +1049,8 @@ public class ImageViewerController extends Controller implements ImageViewerPres
     }
 
     private HttpUrl getSearchImageUrl(final PostImage postImage) {
-        return postImage.type == PostImage.Type.MOVIE ? postImage.thumbnailUrl : postImage.imageUrl;
+        // Search engines can't read videos or flash files, so search with their thumbnail instead.
+        boolean isImage = postImage.type == PostImage.Type.STATIC || postImage.type == PostImage.Type.GIF;
+        return isImage ? postImage.imageUrl : postImage.thumbnailUrl;
     }
 }

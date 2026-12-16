@@ -19,6 +19,8 @@ package org.otacoo.chan.core.site;
 
 import org.otacoo.chan.BuildConfig;
 
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,6 +37,14 @@ public abstract class ImageSearch {
         return true;
     }
 
+    static String encode(String imageUrl) {
+        try {
+            return URLEncoder.encode(imageUrl, "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            throw new AssertionError(e);
+        }
+    }
+
     static {
         engines.add(new ImageSearch() {
             public int getId() {
@@ -46,7 +56,7 @@ public abstract class ImageSearch {
             }
 
             public String getUrl(String imageUrl) {
-                return "https://lens.google.com/uploadbyurl?url=" + imageUrl + "&safe=off";
+                return "https://lens.google.com/uploadbyurl?url=" + encode(imageUrl) + "&safe=off";
             }
         });
 
@@ -60,7 +70,7 @@ public abstract class ImageSearch {
             }
 
             public String getUrl(String imageUrl) {
-                return "https://www.yandex.com/images/search?rpt=imageview&url=" + imageUrl;
+                return "https://www.yandex.com/images/search?rpt=imageview&url=" + encode(imageUrl);
             }
         });
 
@@ -74,7 +84,7 @@ public abstract class ImageSearch {
             }
 
             public String getUrl(String imageUrl) {
-                return "https://derpibooru.org/search/reverse?url=" + imageUrl;
+                return "https://derpibooru.org/search/reverse?url=" + encode(imageUrl);
             }
 
             @Override
@@ -93,7 +103,7 @@ public abstract class ImageSearch {
             }
 
             public String getUrl(String imageUrl) {
-                return "https://furbooru.org/search/reverse?url=" + imageUrl;
+                return "https://furbooru.org/search/reverse?url=" + encode(imageUrl);
             }
 
             @Override
@@ -112,7 +122,7 @@ public abstract class ImageSearch {
             }
 
             public String getUrl(String imageUrl) {
-                return "http://iqdb.org/?url=" + imageUrl;
+                return "https://iqdb.org/?url=" + encode(imageUrl);
             }
         });
 
@@ -122,11 +132,11 @@ public abstract class ImageSearch {
             }
 
             public String getName() {
-                return "SauceNao";
+                return "SauceNAO";
             }
 
             public String getUrl(String imageUrl) {
-                return "https://saucenao.com/search.php?url=" + imageUrl;
+                return "https://saucenao.com/search.php?url=" + encode(imageUrl);
             }
         });
 
@@ -140,7 +150,7 @@ public abstract class ImageSearch {
             }
 
             public String getUrl(String imageUrl) {
-                return "http://tineye.com/search/?url=" + imageUrl;
+                return "https://tineye.com/search/?url=" + encode(imageUrl);
             }
         });
 
@@ -150,11 +160,11 @@ public abstract class ImageSearch {
             }
 
             public String getName() {
-                return "WAIT";
+                return "trace.moe";
             }
 
             public String getUrl(String imageUrl) {
-                return "https://trace.moe/?url=" + imageUrl;
+                return "https://trace.moe/?url=" + encode(imageUrl);
             }
         });
 
