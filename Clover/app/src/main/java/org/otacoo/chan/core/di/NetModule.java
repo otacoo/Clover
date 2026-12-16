@@ -40,7 +40,7 @@ import org.otacoo.chan.core.site.sites.chan8.Chan8PowInterceptor;
 import org.otacoo.chan.core.site.sites.chan8.Chan8RateLimit;
 
 public class NetModule {
-    private static final long FILE_CACHE_DISK_SIZE = 50 * 1024 * 1024;
+    private static final long FILE_CACHE_DISK_SIZE = 100 * 1024 * 1024;
     private static final String FILE_CACHE_NAME = "filecache";
     private static final int TIMEOUT = 30000;
 
