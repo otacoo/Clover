@@ -1,3 +1,25 @@
+## 2026-12-17 – v3.17.0
+
+**New feature:** 
+- History now has a *My posts* tab to list all user made posts.
+  - **Only posts made after this release will appear.**
+  - *My posts* remembers only thread no. and date to keep the database lean.
+  - The list supports search and removing entries.
+  - Opening an entry will scroll directly to the user post.
+  - Entries are fetched lazily as the list scrolls, first by checking pinned threads, then app cache, and finally fetching from the internet.
+
+**New feature:** 
+- Reply attachments will show *image dimensions* and *file size* under the preview thumbnail (full reply view only)
+
+Reverse image search:
+  - iqdb and TinEye will now use HTTPS
+  - URL links are now properly escaped before being placed inside the search engine’s `?url=...` parameter
+  - Renamed WAIT to trace.moe in the menu
+  
+Other:
+- Entries in the *History* tab will now show the imageboard name.
+- Improved image viewer preloading and caching
+
 ## 2026-12-01 – v3.16.4
 
 A patch to fix some issues with hidden posts and the filter engine.
