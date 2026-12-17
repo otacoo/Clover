@@ -94,6 +94,12 @@ public class FuukaPostParser {
             reader.beginObject();
             while (reader.hasNext()) {
                 String key = reader.nextName();
+                if (reader.peek() != JsonToken.BEGIN_OBJECT) {
+                    // Archive error responses such as {"error":"Thread not found."}
+                    reader.skipValue();
+                    continue;
+                }
+
                 int keyInt = -1;
                 try {
                     keyInt = Integer.parseInt(key);

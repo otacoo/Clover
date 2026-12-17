@@ -54,6 +54,7 @@ import org.otacoo.chan.ui.captcha.LynxchanCaptchaLayout;
 import org.otacoo.chan.ui.captcha.NewCaptchaLayout;
 import org.otacoo.chan.utils.AndroidUtils;
 import org.otacoo.chan.utils.Logger;
+import org.otacoo.chan.utils.Time;
 
 import java.io.File;
 import java.io.IOException;
@@ -444,6 +445,9 @@ public class ReplyPresenter implements AuthenticationLayoutCallback, ImagePickDe
 
             SavedReply savedReply = SavedReply.fromSiteBoardNoPassword(
                     loadable.site, loadable.board, replyResponse.postNo, replyResponse.password);
+            savedReply.threadNo = loadable.isThreadMode() ? loadable.no
+                    : (replyResponse.threadNo > 0 ? replyResponse.threadNo : replyResponse.postNo);
+            savedReply.date = Time.get();
             // Use runTask (synchronous) so savedRepliesByNo is populated before the thread
             // refresh below triggers post parsing — otherwise isSavedReply stays false.
             databaseManager.runTask(databaseManager.getDatabaseSavedReplyManager()

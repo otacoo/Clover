@@ -252,6 +252,8 @@ public final class SettingsBackupRestore {
             o.put("board", r.board);
             o.put("no", r.no);
             o.put("password", r.password != null ? r.password : "");
+            o.put("threadNo", r.threadNo);
+            o.put("date", r.date);
             repliesArr.put(o);
         }
         out.put(KEY_SAVED_REPLIES, repliesArr);
@@ -399,6 +401,8 @@ public final class SettingsBackupRestore {
                     r.board = o.getString("board");
                     r.no = o.getInt("no");
                     r.password = o.optString("password", "");
+                    r.threadNo = o.optInt("threadNo", 0);
+                    r.date = o.optLong("date", 0);
                     if (databaseManager.runTask(
                             databaseManager.getDatabaseSavedReplyManager().findSavedReply(siteId, r.board, r.no)) == null) {
                         databaseManager.runTask(databaseManager.getDatabaseSavedReplyManager().saveReply(r));

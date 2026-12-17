@@ -49,7 +49,7 @@ public class DatabaseHelper extends OrmLiteSqliteOpenHelper {
     private static final String TAG = "DatabaseHelper";
 
     private static final String DATABASE_NAME = "ChanDB";
-    private static final int DATABASE_VERSION = 30;
+    private static final int DATABASE_VERSION = 31;
 
     public Dao<Pin, Integer> pinDao;
     public Dao<Loadable, Integer> loadableDao;
@@ -310,6 +310,15 @@ public class DatabaseHelper extends OrmLiteSqliteOpenHelper {
                 filterDao.executeRawNoArgs("ALTER TABLE filter ADD COLUMN onlyOnOP SMALLINT DEFAULT 0;");
             } catch (SQLException e) {
                 Logger.e(TAG, "Error upgrading to version 30", e);
+            }
+        }
+
+        if (oldVersion < 31) {
+            try {
+                savedDao.executeRawNoArgs("ALTER TABLE savedreply ADD COLUMN thread_no INTEGER DEFAULT 0;");
+                savedDao.executeRawNoArgs("ALTER TABLE savedreply ADD COLUMN date BIGINT DEFAULT 0;");
+            } catch (SQLException e) {
+                Logger.e(TAG, "Error upgrading to version 31", e);
             }
         }
     }

@@ -169,7 +169,8 @@ public class Chan4ArchiveFetcher {
             try {
                 List<Post> posts = parsePosts(loadable, site, json);
                 if (posts.isEmpty()) {
-                    throw new IOException("Archive returned no posts");
+                    Logger.i(TAG, "Archive " + site.name + " does not have thread " + loadable.no);
+                    continue;
                 }
                 rememberedArchives.put(key, site.domain);
                 postSuccess(callback, posts);
@@ -180,8 +181,11 @@ public class Chan4ArchiveFetcher {
             }
         }
 
-        postFailure(callback, "Could not fetch thread from archives" +
-                (lastError != null ? " (" + lastError + ")" : ""));
+        if (lastError == null) {
+            postFailure(callback, "Thread not found in archives");
+        } else {
+            postFailure(callback, "Could not fetch thread from archives (" + lastError + ")");
+        }
     }
 
     // Blocks the worker thread while the visible unlock screen is shown.
@@ -302,9 +306,6 @@ public class Chan4ArchiveFetcher {
         Logger.d(TAG, "parsePosts: domain=" + site.domain + " jsonLen=" + json.length()
                 + " head=" + json.substring(0, Math.min(200, json.length())).replace('\n', ' '));
         FuukaPostParser.Result result = FuukaPostParser.parse(json, loadable.board, site.domain, loadable.no);
-        if (result.posts.isEmpty()) {
-            throw new IOException("No posts in response");
-        }
 
         // Reuse the site's comment parser so links/spans behave like normal posts.
         PostParser parser = loadable.getSite().chanReader().getParser();

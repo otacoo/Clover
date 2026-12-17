@@ -30,6 +30,7 @@ import org.otacoo.chan.core.site.Site;
 import org.otacoo.chan.utils.Time;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -85,6 +86,23 @@ public class DatabaseSavedReplyManager {
     /** Returns all saved replies for backup export. */
     public Callable<List<SavedReply>> getAllForBackup() {
         return () -> helper.savedDao.queryForAll();
+    }
+
+    /** Returns all saved replies for the My posts list, newest first. */
+    public Callable<List<SavedReply>> getSavedReplies() {
+        return () -> {
+            List<SavedReply> all = helper.savedDao.queryForAll();
+            // Legacy rows without a thread number can't be opened.
+            all.removeIf(savedReply -> savedReply.threadNo <= 0);
+            for (SavedReply savedReply : all) {
+                savedReply.site = SiteRepository.forId(savedReply.siteId);
+            }
+            Collections.sort(all, (a, b) -> {
+                int dateCompare = Long.compare(b.date, a.date);
+                return dateCompare != 0 ? dateCompare : Integer.compare(b.getId(), a.getId());
+            });
+            return all;
+        };
     }
 
     public Callable<Void> load() {

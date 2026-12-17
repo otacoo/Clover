@@ -75,6 +75,14 @@ public class ChanLoaderFactory {
         return chanLoader;
     }
 
+    public ChanThreadLoader peek(Loadable loadable) {
+        ChanThreadLoader chanLoader = threadLoaders.get(loadable);
+        if (chanLoader == null) {
+            chanLoader = threadLoadersCache.get(loadable);
+        }
+        return chanLoader;
+    }
+
     public void clearAll() {
         threadLoaders.clear();
         threadLoadersCache.evictAll();

@@ -717,6 +717,12 @@ public class ThreadListLayout extends FrameLayout implements ReplyLayout.ReplyLa
     }
 
     public void scrollTo(int displayPosition, boolean smooth) {
+        if (recyclerView.getWindowToken() == null) {
+            final int position = displayPosition;
+            final boolean smoothScroll = smooth;
+            recyclerView.post(() -> scrollTo(position, smoothScroll));
+            return;
+        }
         if (displayPosition < 0) {
             int bottom = postAdapter.getItemCount() - 1;
             int difference = Math.abs(bottom - getTopAdapterPosition());

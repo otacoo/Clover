@@ -351,6 +351,10 @@ If any other filters are enabled for it, it will not work.
     <string name="history_clear_confirm_button">Clear</string>
     <string name="history_toggle_hint">Enable or disable history</string>
     <string name="history_empty_info">No history</string>
+    <string name="history_tab_my_posts">My posts</string>
+    <string name="posts_empty_info">No posts yet</string>
+    <string name="history_empty_search">No matches</string>
+    <string name="my_post_no_preview">Post No. %d</string>
 
     <string name="saved_reply_clear">Clear posting history</string>
     <string name="saved_reply_clear_confirm">Clear posting history?</string>

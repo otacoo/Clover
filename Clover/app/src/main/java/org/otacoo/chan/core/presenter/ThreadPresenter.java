@@ -61,6 +61,7 @@ import org.otacoo.chan.ui.layout.ThreadListLayout;
 import org.otacoo.chan.ui.view.FloatingMenuItem;
 import org.otacoo.chan.ui.view.ThumbnailView;
 import org.otacoo.chan.utils.AndroidUtils;
+import org.otacoo.chan.utils.Time;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -165,6 +166,7 @@ public class ThreadPresenter implements
         searchQuery = loadable.searchQuery;
         threadPresenterCallback.showSearch(searchOpen);
 
+        int markedNo = loadable.markedNo;
         Pin pin = watchManager.findPinByLoadable(loadable);
         // TODO this isn't true anymore, because all loadables come from one location.
         if (pin != null) {
@@ -172,6 +174,9 @@ public class ThreadPresenter implements
             // This way we can store the list position in the pin loadable,
             // and not in a separate loadable instance.
             loadable = pin.loadable;
+            if (markedNo >= 0) {
+                loadable.markedNo = markedNo;
+            }
         }
         this.loadable = loadable;
 
@@ -1060,8 +1065,7 @@ public class ThreadPresenter implements
                 requestDeletePost(post);
                 break;
             case POST_OPTION_SAVE:
-                SavedReply savedReply = SavedReply.fromSiteBoardNoPassword(
-                        post.board.site, post.board, post.no, "");
+                SavedReply savedReply = savedReplyForPost(post);
                 databaseManager.runTask(databaseManager.getDatabaseSavedReplyManager().saveReply(savedReply));
                 requestData();
                 break;
@@ -1221,9 +1225,7 @@ public class ThreadPresenter implements
         boolean changed = false;
         for (Post post : posts) {
             if (id.equals(post.id) && !databaseSavedReplyManager.isSaved(post.board, post.no)) {
-                SavedReply savedReply = SavedReply.fromSiteBoardNoPassword(
-                        post.board.site, post.board, post.no, "");
-                databaseManager.runTask(databaseSavedReplyManager.saveReply(savedReply));
+                databaseManager.runTask(databaseSavedReplyManager.saveReply(savedReplyForPost(post)));
                 changed = true;
             }
         }
@@ -1358,6 +1360,14 @@ public class ThreadPresenter implements
         }
 
         threadPresenterCallback.showPostInfo(text.toString());
+    }
+
+    private SavedReply savedReplyForPost(Post post) {
+        SavedReply savedReply = SavedReply.fromSiteBoardNoPassword(
+                post.board.site, post.board, post.no, "");
+        savedReply.threadNo = loadable.isThreadMode() ? loadable.no : post.no;
+        savedReply.date = post.time > 0 ? post.time * 1000L : Time.get();
+        return savedReply;
     }
 
     private Post findPostById(int id) {
